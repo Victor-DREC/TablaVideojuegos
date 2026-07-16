@@ -1,0 +1,329 @@
+/* ==========================================================================
+   DISEÑO RETRO-GAMER (SYNTHWAVE HUD)
+   ========================================================================== */
+
+:root {
+  --bg-hud: rgba(14, 11, 26, 0.85); /* Fondo semitransparente para ver la rejilla trasera */
+  --border-hud: rgba(0, 242, 254, 0.3);
+  --neon-cyan: #00f2fe;           
+  --neon-magenta: #ff007f;        
+  --neon-green: #39ff14;          
+  --neon-red: #ff3838;            
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+}
+
+/* Contenedor Principal Estilo Cabina de Mando (Cockpit) */
+.gamer-container {
+  background-color: var(--bg-hud);
+  backdrop-filter: blur(8px);
+  border: 2px solid var(--border-hud);
+  border-radius: 12px;
+  padding: 28px;
+  max-width: 1200px;
+  margin: 40px auto;
+  box-shadow: 0 0 30px rgba(0, 242, 254, 0.1),
+              inset 0 0 15px rgba(255, 0, 127, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Luz de neón superior decorativa */
+.gamer-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 80%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-magenta), transparent);
+  box-shadow: 0 0 15px var(--neon-cyan);
+}
+
+/* Encabezado */
+.gamer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+  border-bottom: 1px solid rgba(0, 242, 254, 0.15);
+  padding-bottom: 16px;
+}
+
+.title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Indicador de Estado Activo */
+.live-indicator {
+  width: 12px;
+  height: 12px;
+  background-color: var(--neon-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--neon-cyan);
+  animation: radar-pulse 2s infinite ease-in-out;
+}
+
+@keyframes radar-pulse {
+  0% { transform: scale(0.8); opacity: 0.5; box-shadow: 0 0 0 0 rgba(0, 242, 254, 0.7); }
+  50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 12px 4px rgba(0, 242, 254, 0.3); }
+  100% { transform: scale(0.8); opacity: 0.5; box-shadow: 0 0 0 0 rgba(0, 242, 254, 0.7); }
+}
+
+.gamer-header h2 {
+  font-family: 'Courier New', Courier, monospace; /* Toque retro-computacional */
+  font-size: 1.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin: 0;
+  background: linear-gradient(90deg, #fff 30%, var(--neon-cyan) 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+}
+
+.badge-gamer-count {
+  background: linear-gradient(135deg, rgba(255, 0, 127, 0.2), rgba(0, 242, 254, 0.2));
+  border: 1px dashed var(--neon-magenta);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  box-shadow: 0 0 8px rgba(255, 0, 127, 0.3);
+}
+
+/* Tabla Estilo Grid de Datos */
+.gamer-responsive-wrapper {
+  overflow-x: auto;
+}
+
+.gamer-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px; /* Espaciado entre filas para que se vean flotantes */
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+/* Encabezados */
+.gamer-table th {
+  color: var(--neon-cyan);
+  font-weight: 700;
+  padding: 14px 18px;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  border-bottom: 2px solid var(--neon-cyan);
+  text-shadow: 0 0 5px rgba(0, 242, 254, 0.3);
+}
+
+/* Filas Flotantes */
+.gamer-table tbody tr {
+  background-color: rgba(255, 255, 255, 0.02);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Bordes angulares en las celdas laterales */
+.gamer-table tbody td:first-child {
+  border-left: 3px solid transparent;
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+}
+
+.gamer-table tbody td:last-child {
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.gamer-table tbody tr:hover {
+  background-color: rgba(0, 242, 254, 0.06);
+  transform: scale(1.005);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.gamer-table tbody tr:hover td:first-child {
+  border-left: 3px solid var(--neon-cyan);
+}
+
+/* Celdas individuales */
+.gamer-table td {
+  padding: 16px 18px;
+  color: var(--text-main);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.gamer-title {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #fff;
+}
+
+.gamer-table tr:hover .gamer-title {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 8px rgba(0, 242, 254, 0.4);
+}
+
+.gamer-price {
+  font-weight: 800;
+  color: var(--neon-cyan);
+}
+
+/* Badge de Plataforma */
+.badge-gamer-platform {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Badges de Disponibilidad */
+.badge-gamer-status {
+  padding: 4px 10px;
+  border-radius: 2px;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.status-online {
+  background-color: rgba(57, 255, 20, 0.08);
+  border: 1px solid var(--neon-green);
+  color: var(--neon-green);
+  text-shadow: 0 0 8px rgba(57, 255, 20, 0.3);
+}
+
+.status-offline {
+  background-color: rgba(255, 56, 56, 0.08);
+  border: 1px solid var(--neon-red);
+  color: var(--neon-red);
+  text-shadow: 0 0 8px rgba(255, 56, 56, 0.3);
+}
+
+/* Barra de Progreso HUD Militar */
+.gamer-progress-container {
+  display: flex;
+  align-items: center;
+  min-width: 180px;
+}
+
+.gamer-progress-wrapper {
+  background-color: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 0, 127, 0.4);
+  border-radius: 4px;
+  height: 18px;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.gamer-progress-bar {
+  background: linear-gradient(90deg, var(--neon-magenta) 0%, var(--neon-cyan) 100%);
+  height: 100%;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.inner-progress-text {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+.outer-progress-text {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: var(--neon-cyan);
+  position: absolute;
+  right: 8px;
+}
+
+/* ==========================================================================
+   DISEÑO RESPONSIVE EXTREMO (MÓVILES COMO TARJETAS HUD)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .gamer-container {
+    padding: 16px;
+    margin: 15px;
+  }
+
+  .gamer-table thead {
+    display: none;
+  }
+
+  .gamer-table, 
+  .gamer-table tbody, 
+  .gamer-table tr, 
+  .gamer-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .gamer-table tr {
+    background-color: rgba(14, 11, 26, 0.9);
+    border: 1px solid var(--border-hud);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    padding: 12px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  .gamer-table tr:hover {
+    transform: translateY(-3px);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+    background-color: rgba(14, 11, 26, 0.95);
+  }
+
+  .gamer-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .gamer-table td:last-child {
+    border-bottom: none;
+  }
+
+  .gamer-table td::before {
+    content: attr(data-label);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  .gamer-title {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 5px rgba(0, 242, 254, 0.3);
+  }
+
+  .gamer-progress-container {
+    width: 55%;
+  }
+}
