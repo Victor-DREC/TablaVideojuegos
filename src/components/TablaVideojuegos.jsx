@@ -1,8 +1,17 @@
 import React from 'react';
 import './TablaVideojuegos.css'; // Importamos el CSS gamer responsive
+import { useNavigate } from 'react-router-dom';
 
 
-function TablaVideojuegos({ videojuegos = [] }) {
+function TablaVideojuegos({ videojuegos = [] , onEliminar}) {
+
+  const navigate = useNavigate();
+
+  function manejarEditar(vjs){
+    navigate("/editar", {state: {videojuego : vjs}});
+
+  }
+
   return (
     <div className="gamer-container">
       <div className="gamer-header">
@@ -29,7 +38,7 @@ function TablaVideojuegos({ videojuegos = [] }) {
           <tbody>
             {videojuegos.map((vjs) => {
               const progresoValue = Math.min(Math.max(vjs.progreso ?? 0, 0), 100); // Forzar rango 0-100
-              const esDisponible = vjs.disponible === 'Sí' || vjs.disponible === true || String(vjs.disponible).toLowerCase() === 'disponible';
+              const esDisponible = vjs.disponible === true || vjs.disponible === "sí"
 
               return (
                 <tr key={vjs.id || vjs.titulo}>
@@ -63,6 +72,24 @@ function TablaVideojuegos({ videojuegos = [] }) {
                           <span className="outer-progress-text">{progresoValue}%</span>
                         )}
                       </div>
+                    </div>
+                  </td>
+                  <td data-label="Acciones" className="gamer-actions-cell">
+                    <div className="table-actions-wrapper">
+                      <button 
+                        className="btn-action btn-edit" 
+                        onClick={() => manejarEditar(vjs)}
+                        title="Editar Registro"
+                      >
+                        Editar
+                      </button>
+                      <button 
+                        className="btn-action btn-delete" 
+                        onClick={() => onEliminar(vjs.id)}
+                        title="Eliminar Registro"
+                      >
+                        Eliminar
+                      </button>
                     </div>
                   </td>
                 </tr>

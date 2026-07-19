@@ -1,0 +1,146 @@
+/* ==========================================================================
+   ESTILO NAVBAR CYBERPUNK HUD
+   ========================================================================== */
+
+.gamer-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgba(10, 8, 20, 0.85);
+  backdrop-filter: blur(12px); /* Efecto esmerilado de fondo */
+  border-bottom: 2px solid rgba(0, 242, 254, 0.2);
+  padding: 16px 40px;
+  position: sticky;
+  top: 0;
+  z-index: 1000; /* Asegura que siempre quede flotando arriba de las tablas */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4),
+              0 1px 15px rgba(255, 0, 127, 0.05);
+}
+
+/* Efecto de barra de carga brillante justo debajo de la navegación */
+.gamer-navbar::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    var(--neon-magenta) 0%, 
+    var(--neon-cyan) 50%, 
+    var(--neon-magenta) 100%
+  );
+  opacity: 0.8;
+}
+
+/* --- LOGO O MARCA --- */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo-icon {
+  font-size: 1.2rem;
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+.brand-text {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
+}
+
+/* --- ENLACES DE NAVEGACIÓN --- */
+.navbar-links {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+/* Efecto Hover (Pasar el cursor) */
+.nav-link:hover {
+  color: var(--neon-cyan);
+  background-color: rgba(0, 242, 254, 0.04);
+  border-color: rgba(0, 242, 254, 0.2);
+  text-shadow: 0 0 8px rgba(0, 242, 254, 0.5);
+}
+
+/* Estado Activo (Página seleccionada en ese instante) */
+.nav-link.active-link {
+  color: #fff;
+  background-color: rgba(255, 0, 127, 0.08);
+  border-color: rgba(255, 0, 127, 0.4);
+  text-shadow: 0 0 10px rgba(255, 0, 127, 0.6);
+}
+
+/* Pequeña línea debajo del link activo */
+.nav-link.active-link::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  width: 60%;
+  height: 2px;
+  background-color: var(--neon-magenta);
+  box-shadow: 0 0 8px var(--neon-magenta);
+}
+
+/* Animación de pulso para el icono del logo */
+@keyframes pulse-glow {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 2px var(--neon-cyan));
+  }
+  50% {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 10px var(--neon-cyan));
+  }
+}
+
+/* ==========================================================================
+   DISEÑO RESPONSIVO DE NAVBAR (MÓVILES)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .gamer-navbar {
+    flex-direction: column; /* Apila el logo arriba y los links abajo */
+    gap: 16px;
+    padding: 16px 20px;
+    text-align: center;
+  }
+
+  .navbar-links {
+    width: 100%;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .nav-link {
+    font-size: 0.75rem; /* Letra un poco más compacta en pantallas pequeñas */
+    padding: 8px 12px;
+    flex: 1; /* Distribuye el espacio de manera equitativa */
+    text-align: center;
+  }
+  
+  .nav-link.active-link::before {
+    left: 10%;
+    width: 80%;
+  }
+}

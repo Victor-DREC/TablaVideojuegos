@@ -327,3 +327,92 @@
     width: 55%;
   }
 }
+
+/* ==========================================================================
+   BOTONES DE ACCIÓN PARA LA TABLA GAMER
+   ========================================================================== */
+
+/* Contenedor de los botones en la celda */
+.table-actions-wrapper {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Base general de los botones de acción */
+.btn-action {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- BOTÓN EDITAR (Estilo Tech Cian) --- */
+.btn-edit {
+  border-color: rgba(0, 242, 254, 0.4);
+  color: var(--neon-cyan);
+  background-color: rgba(0, 242, 254, 0.05);
+}
+
+.btn-edit:hover {
+  background-color: var(--neon-cyan);
+  color: #05050d;
+  box-shadow: 0 0 12px rgba(0, 242, 254, 0.5);
+  transform: translateY(-1px);
+}
+
+/* --- BOTÓN ELIMINAR (Estilo Alerta Rojo / Fucsia) --- */
+.btn-delete {
+  border-color: rgba(255, 56, 56, 0.4);
+  color: var(--neon-red);
+  background-color: rgba(255, 56, 56, 0.05);
+}
+
+.btn-delete:hover {
+  background-color: var(--neon-red);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(255, 56, 56, 0.6);
+  transform: translateY(-1px);
+}
+
+/* Efecto activo al pulsar cualquier botón */
+.btn-action:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+
+/* ==========================================================================
+   AJUSTES RESPONSIVE COMPATIBLES (DENTRO DEL @media max-width: 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Forzamos a la celda de acciones a alinearse correctamente en el modo tarjeta */
+  .gamer-actions-cell {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Ajustamos el contenedor para que ocupe el espacio correcto a la derecha de la tarjeta */
+  .table-actions-wrapper {
+    width: 60%; /* Alineado simétricamente con el tamaño de la barra de progreso */
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Los botones se ponen uno al lado del otro */
+    gap: 8px;
+  }
+
+  .btn-action {
+    padding: 8px 0; /* Más cómodo para pulsar en pantallas táctiles */
+    text-align: center;
+    width: 100%;
+  }
+}

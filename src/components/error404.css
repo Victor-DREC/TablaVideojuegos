@@ -1,0 +1,197 @@
+/* ==========================================================================
+   ESTILO PÁGINA DE ERROR 404 (SYSTEM CRASH HUD)
+   ========================================================================== */
+
+.error-404-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 120px); /* Resta el espacio estimado de la Navbar */
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Caja contenedora principal */
+.error-hud-box {
+  background-color: rgba(12, 8, 24, 0.9);
+  border: 2px solid var(--neon-red);
+  border-radius: 12px;
+  padding: 45px 30px;
+  max-width: 550px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(255, 56, 56, 0.15),
+              inset 0 0 20px rgba(255, 56, 56, 0.05);
+  position: relative;
+  animation: box-shake 4s infinite ease-in-out;
+}
+
+/* Línea superior de alerta roja */
+.error-hud-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: var(--neon-red);
+  box-shadow: 0 0 12px var(--neon-red);
+}
+
+/* Número de Error Gigante (Efecto Glitch Estático) */
+.error-code {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 6rem;
+  font-weight: 900;
+  margin: 0 0 10px 0;
+  color: #fff;
+  line-height: 1;
+  letter-spacing: -2px;
+  text-shadow: 3px 3px 0px var(--neon-magenta), 
+              -3px -3px 0px var(--neon-cyan);
+  position: relative;
+}
+
+/* Etiqueta de advertencia del sistema */
+.error-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(255, 56, 56, 0.1);
+  border: 1px solid var(--neon-red);
+  color: var(--neon-red);
+  padding: 6px 14px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-radius: 4px;
+  margin-bottom: 24px;
+  text-shadow: 0 0 5px rgba(255, 56, 56, 0.3);
+}
+
+/* Punto parpadeante de alerta */
+.warning-pulse {
+  width: 8px;
+  height: 8px;
+  background-color: var(--neon-red);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--neon-red);
+  animation: fast-blink 1s infinite steps(2);
+}
+
+/* Mensaje descriptivo */
+.error-message {
+  color: var(--text-main);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 0 28px 0;
+}
+
+/* Bloque de logs estilo terminal de comandos de PC */
+.system-logs {
+  background-color: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  padding: 16px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 32px;
+}
+
+.system-logs code {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+}
+
+.system-logs code:last-child {
+  color: var(--neon-cyan);
+}
+
+/* --- BOTÓN REBOOT (Estilo Neón Cian / Magenta) --- */
+.error-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.btn-reboot {
+  text-decoration: none;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+  padding: 1px;
+  display: inline-block;
+  border-radius: 6px;
+  transition: transform 0.15s ease;
+}
+
+.btn-reboot span {
+  display: block;
+  background-color: #0c0818;
+  color: #fff;
+  padding: 12px 30px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-radius: 5px;
+  transition: all 0.2s ease;
+}
+
+.btn-reboot:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+}
+
+.btn-reboot:hover span {
+  background-color: transparent;
+  color: #000;
+  font-weight: 900;
+}
+
+.btn-reboot:active {
+  transform: translateY(1px);
+}
+
+/* ==========================================================================
+   ANIMACIONES SUTILES DE FALLO
+   ========================================================================== */
+
+/* Pequeño temblor ocasional en el contenedor */
+@keyframes box-shake {
+  0%, 90%, 100% { transform: translate(0, 0); }
+  92% { transform: translate(1px, -1px); }
+  94% { transform: translate(-1px, 1px); }
+  96% { transform: translate(1px, 1px); }
+  98% { transform: translate(-1px, -1px); }
+}
+
+/* Parpadeo del indicador de peligro */
+@keyframes fast-blink {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 8px var(--neon-red)); }
+  50% { opacity: 0.2; filter: none; }
+}
+
+/* ==========================================================================
+   RESPONSIVE MÓVIL
+   ========================================================================== */
+@media (max-width: 480px) {
+  .error-hud-box {
+    padding: 30px 20px;
+  }
+
+  .error-code {
+    font-size: 4.5rem;
+  }
+
+  .error-message {
+    font-size: 0.85rem;
+  }
+  
+  .btn-reboot, .btn-reboot span {
+    width: 100%;
+    text-align: center;
+  }
+}
