@@ -4,200 +4,240 @@ const data = [
     titulo: "The Witcher 3: Wild Hunt",
     genero: "RPG",
     plataforma: "PlayStation 5",
-    lanzamiento: 2022,
+    lanzamiento: "2022-12-14",
     precio: 39.99,
     disponible: true,
-    progreso: 85
+    progreso: 85,
+    sinopsis: "El brujo Geralt busca a su hija adoptiva en un mundo abierto devastado por la guerra.",
+    calificacion: 98
   },
   {
     id: 2,
     titulo: "Minecraft",
     genero: "Sandbox",
     plataforma: "PC",
-    lanzamiento: 2011,
+    lanzamiento: "2011-11-18",
     precio: 29.99,
     disponible: true,
-    progreso: 45
+    progreso: 45,
+    sinopsis: "Un juego libre donde puedes explorar mundos infinitos y crear cualquier estructura imaginable.",
+    calificacion: 96
   },
   {
     id: 3,
     titulo: "Super Mario Party Jamboree",
     genero: "Fiestero",
     plataforma: "Nintendo Switch",
-    lanzamiento: 2024,
+    lanzamiento: "2024-10-17",
     precio: 59.99,
     disponible: true,
-    progreso: 100
+    progreso: 100,
+    sinopsis: "La fiesta definitiva de Mario con un enorme catálogo de minijuegos inéditos y tableros dinámicos.",
+    calificacion: 92
   },
   {
     id: 4,
     titulo: "Senua's Saga: Hellblade II",
     genero: "Aventura-Acción",
     plataforma: "Xbox Series X",
-    lanzamiento: 2024,
+    lanzamiento: "2024-05-21",
     precio: 49.99,
     disponible: true,
-    progreso: 60
+    progreso: 60,
+    sinopsis: "Un viaje brutal de supervivencia a través de Islandia desde la perspectiva psicológica de Senua.",
+    calificacion: 94
   },
   {
     id: 5,
     titulo: "Stardew Valley",
     genero: "Simulación",
     plataforma: "PC",
-    lanzamiento: 2016,
+    lanzamiento: "2016-02-26",
     precio: 14.99,
     disponible: true,
-    progreso: 92
+    progreso: 92,
+    sinopsis: "Heredas la parcela de tu abuelo y decides empezar una nueva vida cultivando la tierra y haciendo amigos.",
+    calificacion: 98
   },
   {
     id: 6,
     titulo: "Monster Hunter Wilds",
     genero: "RPG-Acción",
     plataforma: "PlayStation 5",
-    lanzamiento: 2025,
+    lanzamiento: "2025-02-28",
     precio: 69.99,
     disponible: true,
-    progreso: 15
+    progreso: 15,
+    sinopsis: "Caza monstruos colosales en ecosistemas cambiantes utilizando un arsenal de armas dinámicas.",
+    calificacion: 95
   },
   {
     id: 7,
     titulo: "Hollow Knight: Silksong",
     genero: "Metroidvania",
     plataforma: "PC",
-    lanzamiento: 2025,
+    lanzamiento: "2025-11-14",
     precio: 29.99,
     disponible: false,
-    progreso: 8
+    progreso: 8,
+    sinopsis: "Explora un reino de seda y canciones encarnando a Hornet, la hábil protectora de Hallownest.",
+    calificacion: 97
   },
   {
     id: 8,
     titulo: "Cuphead",
     genero: "Plataformas-Shooter",
     plataforma: "Nintendo Switch",
-    lanzamiento: 2018,
+    lanzamiento: "2018-04-18",
     precio: 19.99,
     disponible: true,
-    progreso: 75
+    progreso: 75,
+    sinopsis: "Desafiante juego de acción enfocado en jefes, inspirado en las caricaturas de los años 30.",
+    calificacion: 94
   },
   {
     id: 9,
     titulo: "Doom Eternal",
     genero: "FPS",
     plataforma: "Xbox Series X",
-    lanzamiento: 2020,
+    lanzamiento: "2020-03-20",
     precio: 39.99,
     disponible: true,
-    progreso: 100
+    progreso: 100,
+    sinopsis: "Conviértete en el Slayer y desata un combate frenético para salvar la Tierra de los demonios.",
+    calificacion: 96
   },
   {
     id: 10,
     titulo: "Brawl Stars",
     genero: "Acción-Moba",
     plataforma: "Android",
-    lanzamiento: 2018,
+    lanzamiento: "2018-12-12",
     precio: 0.00,
     disponible: true,
-    progreso: 50
+    progreso: 50,
+    sinopsis: "Combates multijugador rápidos en tercera persona con personajes que tienen habilidades únicas.",
+    calificacion: 90
   },
   {
     id: 11,
     titulo: "Marvel's Spider-Man: Miles Morales",
     genero: "Acción",
     plataforma: "PlayStation 5",
-    lanzamiento: 2020,
+    lanzamiento: "2020-11-12",
     precio: 49.99,
     disponible: true,
-    progreso: 95
+    progreso: 95,
+    sinopsis: "El joven Miles Morales se adapta a su nuevo hogar siguiendo los pasos de Peter Parker.",
+    calificacion: 92
   },
   {
     id: 12,
     titulo: "Subnautica",
     genero: "Supervivencia",
     plataforma: "PC",
-    lanzamiento: 2018,
+    lanzamiento: "2018-01-23",
     precio: 29.99,
     disponible: true,
-    progreso: 30
+    progreso: 30,
+    sinopsis: "Tras caer en un mundo alienígena oceánico, debes descender a las profundidades para sobrevivir.",
+    calificacion: 94
   },
   {
     id: 13,
     titulo: "Metroid Prime 4: Beyond",
     genero: "Aventura-Shooter",
     plataforma: "Nintendo Switch",
-    lanzamiento: 2025,
+    lanzamiento: "2025-06-18",
     precio: 59.99,
     disponible: true,
-    progreso: 22
+    progreso: 22,
+    sinopsis: "La cazarrecompensas Samus Aran regresa en primera persona para enfrentar una amenaza intergaláctica.",
+    calificacion: 96
   },
   {
     id: 14,
     titulo: "Star Wars Jedi: Survivor",
     genero: "Acción-Aventura",
     plataforma: "Xbox Series X",
-    lanzamiento: 2023,
+    lanzamiento: "2023-04-28",
     precio: 69.99,
     disponible: true,
-    progreso: 68
+    progreso: 68,
+    sinopsis: "Cal Kestis huye del Imperio mientras busca un refugio seguro para los últimos restos Jedi.",
+    calificacion: 90
   },
   {
     id: 15,
     titulo: "Subway Surfers",
     genero: "Endless Runner",
     plataforma: "iOS",
-    lanzamiento: 2012,
+    lanzamiento: "2012-05-24",
     precio: 0.00,
     disponible: true,
-    progreso: 40
+    progreso: 40,
+    sinopsis: "Esquiva trenes, salta obstáculos y huye del inspector a toda velocidad sobre las vías del metro.",
+    calificacion: 86
   },
   {
     id: 16,
     titulo: "Sekiro: Shadows Die Twice",
     genero: "Acción-Aventura",
     plataforma: "PlayStation 4",
-    lanzamiento: 2019,
+    lanzamiento: "2019-03-22",
     precio: 59.99,
     disponible: true,
-    progreso: 88
+    progreso: 88,
+    sinopsis: "Un guerrero en el Japón feudal busca rescatar a su amo y ejecutar su venganza a cualquier costo.",
+    calificacion: 98
   },
   {
     id: 17,
     titulo: "Super Smash Bros. Ultimate",
     genero: "Lucha",
     plataforma: "Nintendo Switch",
-    lanzamiento: 2018,
+    lanzamiento: "2018-12-07",
     precio: 59.99,
     disponible: true,
-    progreso: 100
+    progreso: 100,
+    sinopsis: "El mayor cruce de los videojuegos donde decenas de personajes icónicos se enfrentan en combate.",
+    calificacion: 98
   },
   {
     id: 18,
     titulo: "Microsoft Flight Simulator 2024",
     genero: "Simulación",
     plataforma: "PC",
-    lanzamiento: 2024,
+    lanzamiento: "2024-11-19",
     precio: 69.99,
     disponible: true,
-    progreso: 55
+    progreso: 55,
+    sinopsis: "Pilota aeronaves detalladas en una recreación a escala real de la Tierra con clima en tiempo real.",
+    calificacion: 94
   },
   {
     id: 19,
     titulo: "Tetris Effect: Connected",
     genero: "Puzle",
     plataforma: "Meta Quest 3",
-    lanzamiento: 2020,
+    lanzamiento: "2020-11-10",
     precio: 39.99,
     disponible: true,
-    progreso: 70
+    progreso: 70,
+    sinopsis: "El clásico juego de puzles reinventado con entornos tridimensionales inmersivos y musicales.",
+    calificacion: 92
   },
   {
     id: 20,
     titulo: "Diablo IV",
     genero: "RPG-Acción",
     plataforma: "PlayStation 5",
-    lanzamiento: 2023,
+    lanzamiento: "2023-06-06",
     precio: 69.99,
     disponible: false,
-    progreso: 35
+    progreso: 35,
+    sinopsis: "Explora el sombrío mundo de Santuario y enfréntate al infierno tras el regreso de Lilith.",
+    calificacion: 88
   }
 ]
 

@@ -1,35 +1,45 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 import TablaVideojuegos from './components/TablaVideojuegos.jsx';
 import data from './data/videojuegos.js'
 import FormularioVideojuegos from './components/FormularioVideojuegos.jsx';
+import AlertaNotificacion from './components/AlertaNotificacion.jsx';
 
-// Importamos Outlet junto con las herramientas de enrutamiento
 import { BrowserRouter, Route, Routes, Outlet } from 'react-router-dom';
 
 import Navbar from './components/Navbar';
 import PaginaError404 from './components/PaginaError404.jsx';
 
-// 1. Creamos el contenedor Layout que renderiza la barra superior y sus páginas hijas
 function LayoutConNavbar() {
   return (
     <>
       <Navbar />
-      <Outlet /> {/* Aquí se inyectarán la tabla o el formulario según la ruta */}
+      <Outlet /> 
     </>
   );
 }
 
 function App() {
-  const [videojuegos, setVideojuegos] = useState(data);
+  const [videojuegos, setVideojuegos] = useState(() => {
+    const datosGuardados = localStorage.getItem("lista_videojuegos");
+    return datosGuardados ? JSON.parse(datosGuardados) : data;
+  });
+
+  const [toast, setToast] = useState({ visible: false, mensaje: "" });
+
+  useEffect(() => {
+    localStorage.setItem("lista_videojuegos", JSON.stringify(videojuegos));
+  }, [videojuegos]);
 
   function agregarJuego(nuevoJuego){
     setVideojuegos([...videojuegos, nuevoJuego]);
+    setToast({ visible: true, mensaje: "¡Misión añadida al slot correctamente!" });
   }
 
   function eliminarJuego(id){
     const filtrados = videojuegos.filter((vjs) => vjs.id !== id);
     setVideojuegos(filtrados); 
+    setToast({ visible: true, mensaje: "¡Videojuego eliminado del registro!" });
   }
 
   function editarJuego(juegoEditado){
@@ -41,6 +51,7 @@ function App() {
       }
     });
     setVideojuegos(actualizados);
+    setToast({ visible: true, mensaje: "¡Datos actualizados con éxito!" });
   }
 
   function manejarGuardar(juego){
@@ -54,9 +65,14 @@ function App() {
 
   return (
     <BrowserRouter>
+      {toast.visible && (
+        <AlertaNotificacion 
+          mensaje={toast.mensaje} 
+          onClose={() => setToast({ visible: false, mensaje: "" })} 
+        />
+      )}
+
       <Routes>
-        
-        {/* 2. Envolvemos las rutas normales dentro del Layout con Navbar */}
         <Route element={<LayoutConNavbar />}>
           <Route
             path='/'
@@ -87,14 +103,12 @@ function App() {
           />
         </Route>
 
-        {/* 3. La ruta de error queda completamente fuera del Layout, por ende, SIN Navbar */}
         <Route
           path='*'
           element={
             <PaginaError404 />
           }
         />
-
       </Routes>
     </BrowserRouter>
   )

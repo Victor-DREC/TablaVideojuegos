@@ -33,6 +33,9 @@ function TablaVideojuegos({ videojuegos = [] , onEliminar}) {
               <th>Precio</th>
               <th>Estado</th>
               <th>Progreso</th>
+              <th>Sinopsis</th>
+              <th>Calificación</th>
+              <th>Acciones</th>
             </tr>
           </thead>
           <tbody>
@@ -55,25 +58,33 @@ function TablaVideojuegos({ videojuegos = [] , onEliminar}) {
                     </span>
                   </td>
                   <td data-label="Progreso">
-                    {/* Barra de progreso con porcentaje integrado en el interior */}
                     <div className="gamer-progress-container">
                       <div className="gamer-progress-wrapper">
                         <div 
                           className="gamer-progress-bar" 
                           style={{ width: `${progresoValue}%` }}
                         >
-                          {/* El porcentaje aparece centrado dentro si hay suficiente espacio */}
                           {progresoValue >= 20 && (
                             <span className="inner-progress-text">{progresoValue}%</span>
                           )}
                         </div>
-                        {/* Si el progreso es muy bajo, lo mostramos fuera para que no se amontone */}
                         {progresoValue < 20 && (
                           <span className="outer-progress-text">{progresoValue}%</span>
                         )}
                       </div>
                     </div>
                   </td>
+                  
+                  <td data-label="Sinopsis" className="gamer-synopsis-cell">
+                    <div className="gamer-synopsis-truncate" title={vjs.sinopsis}>
+                      {vjs.sinopsis}
+                    </div>
+                  </td>
+
+                  <td data-label="Calificación" className="gamer-rating-cell">
+                    <span className="gamer-rating-badge">⭐ {vjs.calificacion}</span>
+                  </td>
+                  
                   <td data-label="Acciones" className="gamer-actions-cell">
                     <div className="table-actions-wrapper">
                       <button 

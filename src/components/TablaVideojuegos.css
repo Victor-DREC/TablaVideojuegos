@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DISEÑO RETRO-GAMER (SYNTHWAVE HUD)
+   DISEÑO RETRO-GAMER (SYNTHWAVE HUD) - EDICIÓN ESPACIADA Y LEGIBLE
    ========================================================================== */
 
 :root {
@@ -19,8 +19,8 @@
   backdrop-filter: blur(8px);
   border: 2px solid var(--border-hud);
   border-radius: 12px;
-  padding: 28px;
-  max-width: 1200px;
+  padding: 24px;
+  max-width: 1350px;
   margin: 40px auto;
   box-shadow: 0 0 30px rgba(0, 242, 254, 0.1),
               inset 0 0 15px rgba(255, 0, 127, 0.05);
@@ -75,7 +75,7 @@
 }
 
 .gamer-header h2 {
-  font-family: 'Courier New', Courier, monospace; /* Toque retro-computacional */
+  font-family: 'Courier New', Courier, monospace;
   font-size: 1.8rem;
   font-weight: 900;
   text-transform: uppercase;
@@ -102,27 +102,44 @@
 
 /* Tabla Estilo Grid de Datos */
 .gamer-responsive-wrapper {
-  overflow-x: auto;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 .gamer-table {
   width: 100%;
   border-collapse: separate;
-  border-spacing: 0 8px; /* Espaciado entre filas para que se vean flotantes */
+  border-spacing: 0 8px; /* Espaciado entre filas flotantes */
   text-align: left;
-  font-size: 0.95rem;
+  font-size: 0.88rem;
+  table-layout: fixed; /* Mantiene el control estricto de anchos */
 }
+
+/* ==========================================================================
+   NUEVA DISTRIBUCIÓN OPTIMIZADA DE ANCHOS (TOTAL: 100%)
+   ========================================================================== */
+.gamer-table th:nth-child(1), .gamer-table td:nth-child(1) { width: 13%; } /* Título */
+.gamer-table th:nth-child(2), .gamer-table td:nth-child(2) { width: 10%; } /* Género */
+.gamer-table th:nth-child(3), .gamer-table td:nth-child(3) { width: 10%; } /* Plataforma */
+.gamer-table th:nth-child(4), .gamer-table td:nth-child(4) { width: 8%; text-align: center; }  /* Lanzamiento */
+.gamer-table th:nth-child(5), .gamer-table td:nth-child(5) { width: 6%; text-align: center; }  /* Precio */
+.gamer-table th:nth-child(6), .gamer-table td:nth-child(6) { width: 9%; text-align: center; }  /* Estado */
+.gamer-table th:nth-child(7), .gamer-table td:nth-child(7) { width: 12%; } /* Progreso */
+.gamer-table th:nth-child(8), .gamer-table td:nth-child(8) { width: 16%; } /* Sinopsis */
+.gamer-table th:nth-child(9), .gamer-table td:nth-child(9) { width: 9%; text-align: center; }  /* Calificación (¡Más espacio!) */
+.gamer-table th:nth-child(10), .gamer-table td:nth-child(10) { width: 7%; text-align: center; } /* Acciones (¡Más espacio!) */
 
 /* Encabezados */
 .gamer-table th {
   color: var(--neon-cyan);
   font-weight: 700;
-  padding: 14px 18px;
+  padding: 12px 6px; /* Ajuste sutil de padding para evitar desbordes de texto */
   text-transform: uppercase;
-  font-size: 0.75rem;
-  letter-spacing: 2px;
+  font-size: 0.7rem; /* Reducido levemente para que quepan palabras largas como CALIFICACIÓN */
+  letter-spacing: 1px;
   border-bottom: 2px solid var(--neon-cyan);
   text-shadow: 0 0 5px rgba(0, 242, 254, 0.3);
+  box-sizing: border-box;
 }
 
 /* Filas Flotantes */
@@ -131,7 +148,7 @@
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Bordes angulares en las celdas laterales */
+/* Bordes angulares laterales */
 .gamer-table tbody td:first-child {
   border-left: 3px solid transparent;
   border-top-left-radius: 6px;
@@ -145,7 +162,7 @@
 
 .gamer-table tbody tr:hover {
   background-color: rgba(0, 242, 254, 0.06);
-  transform: scale(1.005);
+  transform: scale(1.002);
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
 }
 
@@ -153,12 +170,28 @@
   border-left: 3px solid var(--neon-cyan);
 }
 
-/* Celdas individuales */
+/* Celdas individuales que se despliegan hacia abajo */
 .gamer-table td {
-  padding: 16px 18px;
+  padding: 14px 8px; /* Un poco más de padding vertical para dar aire a los elementos apilados */
   color: var(--text-main);
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   border-top: 1px solid rgba(255, 255, 255, 0.05);
+  box-sizing: border-box;
+  vertical-align: middle; /* Centra los contenidos más cortos respecto a los largos */
+  
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal; 
+  word-break: break-word;
+}
+
+/* Forzar visualización completa */
+.gamer-title,
+.gamer-synopsis-truncate {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  word-break: break-word;
 }
 
 .gamer-title {
@@ -182,19 +215,21 @@
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: #fff;
-  padding: 4px 8px;
+  padding: 4px 6px;
   border-radius: 4px;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 600;
+  display: inline-block;
 }
 
 /* Badges de Disponibilidad */
 .badge-gamer-status {
-  padding: 4px 10px;
+  padding: 4px 8px;
   border-radius: 2px;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 900;
   letter-spacing: 1px;
+  display: inline-block;
 }
 
 .status-online {
@@ -215,7 +250,8 @@
 .gamer-progress-container {
   display: flex;
   align-items: center;
-  min-width: 180px;
+  min-width: 0;
+  width: 100%;
 }
 
 .gamer-progress-wrapper {
@@ -243,7 +279,7 @@
 
 .inner-progress-text {
   font-family: 'Courier New', Courier, monospace;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 900;
   color: #fff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
@@ -251,11 +287,81 @@
 
 .outer-progress-text {
   font-family: 'Courier New', Courier, monospace;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 900;
   color: var(--neon-cyan);
   position: absolute;
-  right: 8px;
+  right: 6px;
+}
+
+.gamer-rating-cell {
+  overflow: visible !important;
+}
+
+/* ==========================================================================
+   BOTONES DE ACCIÓN OPTIMIZADOS (VERTICALES CON RESPIRACIÓN)
+   ========================================================================== */
+
+/* Contenedor en la celda de acciones */
+.table-actions-wrapper {
+  display: flex;
+  flex-direction: column; /* Apila uno arriba del otro */
+  gap: 8px; /* Incrementado para evitar que se sientan amontonados */
+  align-items: stretch;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Botones con padding estilizado para no chocar */
+.btn-action {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 6px 4px; /* Un poco más esbeltos horizontalmente */
+  font-size: 0.65rem; /* Microtipografía HUD limpia y legible */
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: inherit;
+  position: relative;
+  width: 100%;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* Botón Editar */
+.btn-edit {
+  border-color: rgba(0, 242, 254, 0.4);
+  color: var(--neon-cyan);
+  background-color: rgba(0, 242, 254, 0.05);
+}
+
+.btn-edit:hover {
+  background-color: var(--neon-cyan);
+  color: #05050d;
+  box-shadow: 0 0 12px rgba(0, 242, 254, 0.5);
+  transform: translateY(-1px);
+}
+
+/* Botón Eliminar */
+.btn-delete {
+  border-color: rgba(255, 56, 56, 0.4);
+  color: var(--neon-red);
+  background-color: rgba(255, 56, 56, 0.05);
+}
+
+.btn-delete:hover {
+  background-color: var(--neon-red);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(255, 56, 56, 0.6);
+  transform: translateY(-1px);
+}
+
+.btn-action:active {
+  transform: translateY(1px);
+  box-shadow: none;
 }
 
 /* ==========================================================================
@@ -265,6 +371,14 @@
   .gamer-container {
     padding: 16px;
     margin: 15px;
+  }
+
+  .gamer-responsive-wrapper {
+    overflow-x: auto;
+  }
+
+  .gamer-table {
+    table-layout: auto;
   }
 
   .gamer-table thead {
@@ -326,92 +440,24 @@
   .gamer-progress-container {
     width: 55%;
   }
-}
 
-/* ==========================================================================
-   BOTONES DE ACCIÓN PARA LA TABLA GAMER
-   ========================================================================== */
-
-/* Contenedor de los botones en la celda */
-.table-actions-wrapper {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
-/* Base general de los botones de acción */
-.btn-action {
-  background: transparent;
-  border: 1px solid transparent;
-  padding: 6px 14px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  font-family: inherit;
-  position: relative;
-  overflow: hidden;
-}
-
-/* --- BOTÓN EDITAR (Estilo Tech Cian) --- */
-.btn-edit {
-  border-color: rgba(0, 242, 254, 0.4);
-  color: var(--neon-cyan);
-  background-color: rgba(0, 242, 254, 0.05);
-}
-
-.btn-edit:hover {
-  background-color: var(--neon-cyan);
-  color: #05050d;
-  box-shadow: 0 0 12px rgba(0, 242, 254, 0.5);
-  transform: translateY(-1px);
-}
-
-/* --- BOTÓN ELIMINAR (Estilo Alerta Rojo / Fucsia) --- */
-.btn-delete {
-  border-color: rgba(255, 56, 56, 0.4);
-  color: var(--neon-red);
-  background-color: rgba(255, 56, 56, 0.05);
-}
-
-.btn-delete:hover {
-  background-color: var(--neon-red);
-  color: #fff;
-  box-shadow: 0 0 12px rgba(255, 56, 56, 0.6);
-  transform: translateY(-1px);
-}
-
-/* Efecto activo al pulsar cualquier botón */
-.btn-action:active {
-  transform: translateY(1px);
-  box-shadow: none;
-}
-
-
-/* ==========================================================================
-   AJUSTES RESPONSIVE COMPATIBLES (DENTRO DEL @media max-width: 768px)
-   ========================================================================== */
-@media (max-width: 768px) {
-  /* Forzamos a la celda de acciones a alinearse correctamente en el modo tarjeta */
   .gamer-actions-cell {
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
 
-  /* Ajustamos el contenedor para que ocupe el espacio correcto a la derecha de la tarjeta */
   .table-actions-wrapper {
-    width: 60%; /* Alineado simétricamente con el tamaño de la barra de progreso */
+    width: 60%;
+    flex-direction: row; 
     display: grid;
-    grid-template-columns: 1fr 1fr; /* Los botones se ponen uno al lado del otro */
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
   }
 
   .btn-action {
-    padding: 8px 0; /* Más cómodo para pulsar en pantallas táctiles */
+    font-size: 0.7rem;
+    padding: 8px 0;
     text-align: center;
     width: 100%;
   }
